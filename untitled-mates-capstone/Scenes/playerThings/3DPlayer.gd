@@ -1,23 +1,27 @@
 extends CharacterBody3D
 
 
-const SPEED = 15.0
-const JUMP_VELOCITY = 20.5
+const SPEED = 14.0
+const JUMP_VELOCITY = 30
 
 var mousePos
 var mouseCenter
 var mouseDifference
 
 func _ready() -> void:
-	mouseCenter = Vector2(get_viewport().get_visible_rect().size.x/2,get_viewport().get_visible_rect().size.x/2)
+	
 	$Marker3D.rotation_degrees.x = 0
 	$Marker3D.rotation_degrees.y = 0
 	
 func _process(delta: float) -> void:
 	if Global.gamePaused == false:
-		mousePos = get_viewport().get_mouse_position()
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN # hides the mouse if game is not paused
+		mouseCenter = Vector2(get_window().size.x/2,get_window().size.y/2)
+		mousePos = get_window().get_mouse_position()
+		#print(mouseCenter)
+		#print(mousePos)
 		mouseDifference = mousePos - mouseCenter
-		Input.warp_mouse(mouseCenter)
+		get_window().warp_mouse(mouseCenter)
 		if mouseDifference.x != 0:
 			$Marker3D.rotation.y -= mouseDifference.x/ (200/Global.mouseSensitivity)
 			
@@ -28,7 +32,8 @@ func _process(delta: float) -> void:
 			$Marker3D.rotation_degrees.x = 60
 		elif $Marker3D.rotation_degrees.x < -75:
 			$Marker3D.rotation_degrees.x = -75
-	
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE # shows the mouse while game is paused
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -42,23 +47,25 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var direction := (Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		#velocity = $Marker3D/Camera3D.basis * direction
 		#$Marker3D/Camera3D.basis
 		#print(direction)
 		var camDirection = direction.rotated(Vector3.UP, $Marker3D.rotation.y)
-		print(camDirection)
+		#print(camDirection)
 		velocity.x = camDirection.x * SPEED
 		velocity.z = camDirection.z * SPEED
 		#velocity.x = direction.x * SPEED # move local to camera
 		#velocity.z = direction.z * SPEED
+		
 		#rotate character to face towards direction
-		#rotation.y = lerp(rotation.y, camDirection.x, .1)
+		$PlayerModel.rotation.y = lerp_angle($PlayerModel.rotation.y, Vector2(camDirection.z, camDirection.x).angle()+PI, 10*delta)
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+	

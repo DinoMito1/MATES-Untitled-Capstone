@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c0yhn7es0cn75"]
+
+[ext_resource type="Script" uid="uid://dxljdjlxokeq4" path="res://Scenes/toolsAndTriggers/wind_zone.gd" id="1_q8ts1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tt2f"]
+size = Vector2(200, 200)
+
+[sub_resource type="Curve" id="Curve_tkcya"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 3), 0.0, -0.5622869, 0, 0, Vector2(0.5720339, 2.814159), -0.7229396, -0.7229396, 0, 0, Vector2(0.9322034, 1.6991148), -8.586033, -8.586033, 0, 0, Vector2(1, 0), -29.238962, 0.0, 0, 0]
+point_count = 4
+
+[node name="WindZone" type="Node2D" unique_id=906295064]
+script = ExtResource("1_q8ts1")
+xWindSpeed = -50.0
+windParticles = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1587169658]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1703179407]
+shape = SubResource("RectangleShape2D_5tt2f")
+
+[node name="foregroundParticles" type="CPUParticles2D" parent="." unique_id=751420727]
+z_index = 1
+position = Vector2(103, 0)
+amount = 15
+lifetime = 4.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(3, 100)
+direction = Vector2(-1, 0)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_min = -5.0
+angle_max = 5.0
+split_scale = true
+scale_curve_x = SubResource("Curve_tkcya")
+scale_curve_y = null
+color = Color(1, 1, 1, 0.6666667)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="backgroundParticles" type="CPUParticles2D" parent="." unique_id=568807403]
+z_index = -2
+position = Vector2(103, 0)
+amount = 10
+lifetime = 4.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(3, 100)
+direction = Vector2(-1, 0)
+spread = 7.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angle_min = -5.0
+angle_max = 5.0
+scale_amount_min = 0.8
+scale_amount_max = 0.8
+split_scale = true
+scale_curve_x = SubResource("Curve_tkcya")
+scale_curve_y = null
+color = Color(0.68235296, 0.68235296, 0.68235296, 0.53333336)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

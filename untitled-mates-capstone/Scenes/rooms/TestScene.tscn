@@ -5,9 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://ev6gqbm0bx3c" path="res://Scenes/playerThings/Player.tscn" id="3_gpfw8"]
 [ext_resource type="PackedScene" uid="uid://bl8bof6oknd4u" path="res://Scenes/toolsAndTriggers/camera_lock_zone.tscn" id="4_tkcya"]
 [ext_resource type="PackedScene" uid="uid://b1sadmfjvwbgq" path="res://Scenes/toolsAndTriggers/camera_zoom_zone.tscn" id="5_kus0s"]
+[ext_resource type="PackedScene" uid="uid://c0yhn7es0cn75" path="res://Scenes/toolsAndTriggers/wind_zone.tscn" id="6_gpfw8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
-size = Vector2(131.40294, 122.68336)
+size = Vector2(128.07265, 122.68336)
 
 [node name="Node2D2" type="Node2D" unique_id=659878056]
 script = ExtResource("1_y5bsq")
@@ -32,7 +33,8 @@ scale = Vector2(41.898098, 1.4406524)
 texture = ExtResource("2_kus0s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TestWalls2" unique_id=225942241]
-position = Vector2(0.5, 0)
+position = Vector2(0.07160568, 0)
+scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_2f8pd")
 
 [node name="TestWalls3" type="StaticBody2D" parent="." unique_id=1462409173]
@@ -238,19 +240,7 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_2f8pd")
 
 [node name="Player" parent="." unique_id=1724111863 instance=ExtResource("3_gpfw8")]
-position = Vector2(524, 448)
-
-[node name="leftCamLimit" type="Node2D" parent="." unique_id=33099905]
-position = Vector2(-2497, 246)
-
-[node name="rightCamLimit" type="Node2D" parent="." unique_id=707713312]
-position = Vector2(5991, 613)
-
-[node name="upCamLimit" type="Node2D" parent="." unique_id=149340503]
-position = Vector2(2038, -2124)
-
-[node name="downCamLimit" type="Node2D" parent="." unique_id=1794297412]
-position = Vector2(2635, 833)
+position = Vector2(4689, 487)
 
 [node name="CameraLockZone" parent="." unique_id=906295064 instance=ExtResource("4_tkcya")]
 position = Vector2(1137, 286.00003)
@@ -260,3 +250,41 @@ metadata/CameraLockPos = Vector2i(0, 200)
 [node name="CameraZoomZone" parent="." unique_id=1052618385 instance=ExtResource("5_kus0s")]
 position = Vector2(-1462, 367.00003)
 scale = Vector2(8.765614, 2.943215)
+
+[node name="CameraZoomZone2" parent="." unique_id=2073536744 instance=ExtResource("5_kus0s")]
+position = Vector2(4967, -748)
+scale = Vector2(-3.2249591, 14.375851)
+cameraZoom = 0.5
+
+[node name="WindZone" parent="." unique_id=721169814 instance=ExtResource("6_gpfw8")]
+position = Vector2(86, -1064)
+scale = Vector2(3.6009932, 4.014294)
+xWindSpeed = -280.0
+
+[node name="WindZone2" parent="." unique_id=421416404 instance=ExtResource("6_gpfw8")]
+position = Vector2(5191, -649)
+rotation = 1.5707964
+scale = Vector2(13.096734, 2.169506)
+xWindSpeed = 0.0
+yWindSpeed = -900.0
+
+[node name="WindZone3" parent="." unique_id=1653619586 instance=ExtResource("6_gpfw8")]
+position = Vector2(1325, -1338.9999)
+rotation = -1.5707964
+scale = Vector2(7.430411, 2.169506)
+xWindSpeed = 0.0
+yWindSpeed = 50.0
+
+[node name="camLimits" type="Node2D" parent="." unique_id=1331222445]
+
+[node name="leftCamLimit" type="Node2D" parent="camLimits" unique_id=33099905]
+position = Vector2(-2497, 246)
+
+[node name="rightCamLimit" type="Node2D" parent="camLimits" unique_id=707713312]
+position = Vector2(5991, 613)
+
+[node name="upCamLimit" type="Node2D" parent="camLimits" unique_id=149340503]
+position = Vector2(2038, -2124)
+
+[node name="downCamLimit" type="Node2D" parent="camLimits" unique_id=1794297412]
+position = Vector2(2635, 833)

@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://ev6gqbm0bx3c"]
 
 [ext_resource type="Script" uid="uid://cprlkkkmy743t" path="res://Scenes/playerThings/Player.gd" id="1_kyqiw"]
-[ext_resource type="Texture2D" uid="uid://b780fer2e66we" path="res://Sprites and Assets/Other/icon.svg" id="1_rpqav"]
-[ext_resource type="Texture2D" uid="uid://cj47fh20rasc2" path="res://Sprites and Assets/2D/Characters/Player/SketchHeadIdle1TEST.png" id="3_i6bhw"]
+[ext_resource type="Texture2D" uid="uid://crdv2l4rr05su" path="res://Sprites and Assets/2D/Characters/Player/SketchHand.png" id="2_yh2gs"]
+[ext_resource type="Texture2D" uid="uid://c23gcjh3kpn4k" path="res://Sprites and Assets/2D/Characters/Player/sketchidle1body.png" id="3_a2hj1"]
+[ext_resource type="Texture2D" uid="uid://c8q3hluf02b41" path="res://Sprites and Assets/2D/Characters/Player/sketchidle1head.png" id="4_x352w"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2f8pd"]
+radius = 4.5714283
+height = 24.571426
 
 [node name="Node2D" type="Node2D" unique_id=1724111863]
 
@@ -23,15 +26,26 @@ script = ExtResource("1_kyqiw")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1121630224]
 shape = SubResource("CapsuleShape2D_2f8pd")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=2049842888]
+[node name="SketchHand1" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=1580903868]
 z_index = -1
-position = Vector2(0, -1)
-scale = Vector2(0.18750003, 0.25)
-skew = -0.10471976
-texture = ExtResource("1_rpqav")
+position = Vector2(-0.3087011, -0.8801422)
+scale = Vector2(0.021226248, 0.021226233)
+texture = ExtResource("2_yh2gs")
 
-[node name="SketchHeadBase" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=1554020181]
+[node name="SketchHand2" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=785171165]
 z_index = -1
-position = Vector2(-3.4285727, -14.285716)
-scale = Vector2(0.0195088, 0.019508788)
-texture = ExtResource("3_i6bhw")
+position = Vector2(-0.022986293, -1.1658564)
+scale = Vector2(0.021226248, 0.021226233)
+texture = ExtResource("2_yh2gs")
+
+[node name="SketchBody" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=2049842888]
+z_index = -1
+position = Vector2(-1.110223e-16, 2)
+scale = Vector2(0.02176069, 0.02176069)
+texture = ExtResource("3_a2hj1")
+
+[node name="SketchHead" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=1554020181]
+z_index = -1
+position = Vector2(-2.857143, -17.142857)
+scale = Vector2(0.021226248, 0.021226235)
+texture = ExtResource("4_x352w")

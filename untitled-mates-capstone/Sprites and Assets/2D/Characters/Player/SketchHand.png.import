@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj47fh20rasc2"
-path="res://.godot/imported/SketchHeadIdle1TEST.png-b161db679b6c7f8a1d710114b3a9d443.ctex"
+uid="uid://crdv2l4rr05su"
+path="res://.godot/imported/SketchHand.png-352c616e99a631c2cbdfe1152aef3dc7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites and Assets/2D/Characters/Player/SketchHeadIdle1TEST.png"
-dest_files=["res://.godot/imported/SketchHeadIdle1TEST.png-b161db679b6c7f8a1d710114b3a9d443.ctex"]
+source_file="res://Sprites and Assets/2D/Characters/Player/SketchHand.png"
+dest_files=["res://.godot/imported/SketchHand.png-352c616e99a631c2cbdfe1152aef3dc7.ctex"]
 
 [params]
 

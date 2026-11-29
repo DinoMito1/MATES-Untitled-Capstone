@@ -3,21 +3,51 @@
 [ext_resource type="Texture2D" uid="uid://b780fer2e66we" path="res://Sprites and Assets/Other/icon.svg" id="1_fcx1b"]
 [ext_resource type="PackedScene" uid="uid://da50vumf63w72" path="res://Scenes/playerThings/3DPlayerTest.tscn" id="1_xxfxb"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_fcx1b"]
+size = Vector3(95.707596, 2.6889343, 111.28868)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cblce"]
+shading_mode = 0
+albedo_color = Color(0.082397014, 1.1364014, 0.07353982, 1)
+albedo_texture = ExtResource("1_fcx1b")
+
+[sub_resource type="BoxMesh" id="BoxMesh_bgcf5"]
+size = Vector3(96.62216, 2.6072388, 111.502495)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_2f8pd"]
-size = Vector3(146.63098, 1, 165.66443)
+size = Vector3(12.8988, 6.4804077, 18.62437)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bgcf5"]
+shading_mode = 0
+albedo_texture = ExtResource("1_fcx1b")
+
+[sub_resource type="BoxMesh" id="BoxMesh_2f8pd"]
+size = Vector3(12.352661, 5.4937897, 9.839111)
 
 [node name="Node3D" type="Node3D" unique_id=2018042908]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1327932281]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1781630367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.654602, 0, 7.9287834)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5358143, -1.8957367, -0.58800125)
+shape = SubResource("BoxShape3D_fcx1b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=671700200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14048767, -0.029388428, 0.017879486)
+material_override = SubResource("StandardMaterial3D_cblce")
+mesh = SubResource("BoxMesh_bgcf5")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=404003515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.584377, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=367593936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.19848, -16.272953, -0.7900562)
 shape = SubResource("BoxShape3D_2f8pd")
 
-[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D" unique_id=1002777185]
-transform = Transform3D(114.5, 0, 0, 0, -5.638769e-06, -116, 0, 129, -5.070521e-06, -11.657536, 0.4811035, 7.844162)
-modulate = Color(0, 2.4921954, 0, 1)
-texture = ExtResource("1_fcx1b")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1682686373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8707685, -36.33369, -15.860867, -0.8168626)
+material_override = SubResource("StandardMaterial3D_bgcf5")
+mesh = SubResource("BoxMesh_2f8pd")
 
 [node name="Player" parent="." unique_id=640313578 instance=ExtResource("1_xxfxb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3737626, 2.2768807, -5.533213)
