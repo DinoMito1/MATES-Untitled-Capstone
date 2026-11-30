@@ -252,8 +252,9 @@ position = Vector2(-1462, 367.00003)
 scale = Vector2(8.765614, 2.943215)
 
 [node name="CameraZoomZone2" parent="." unique_id=2073536744 instance=ExtResource("5_kus0s")]
-position = Vector2(4967, -748)
-scale = Vector2(-3.2249591, 14.375851)
+position = Vector2(4245, -955)
+scale = Vector2(-4.14496, 2.937922)
+mouseInfluence = 0.03
 cameraZoom = 0.5
 
 [node name="WindZone" parent="." unique_id=721169814 instance=ExtResource("6_gpfw8")]

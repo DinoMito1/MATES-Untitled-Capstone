@@ -40,10 +40,10 @@ func _physics_process(delta: float) -> void:
 		#need to make the camera still be able to move down slightly when at limit
 	
 	if Global.playerDirection != $CollisionShape2D.scale.x:
-		$CollisionShape2D.scale.x = Global.playerDirection #after anim
-		#play turn around anim. should be quick maybe like 4 frames or so. anims will prbably be 12 fps
-		
-		
+		$CollisionShape2D.scale.x = Global.playerDirection
+		if is_on_floor():
+			$AnimationPlayer.stop()
+			$AnimationPlayer.play("Sketch_turnaround")
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		time_since_floor_touch += delta
