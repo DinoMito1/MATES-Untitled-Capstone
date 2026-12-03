@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dejusip063jgf"]
+
+[ext_resource type="Texture2D" uid="uid://br1rnuemuiomc" path="res://Sprites and Assets/2D/Characters/Enemies/TestEnemy/testenemy2.png" id="1_t4y2o"]
+[ext_resource type="Script" uid="uid://dc5sfla71pymc" path="res://Scenes/enemies/testEnemy.gd" id="1_y5tm6"]
+[ext_resource type="Texture2D" uid="uid://b14cn5yi4hmvr" path="res://Sprites and Assets/2D/Characters/Enemies/TestEnemy/testenemy1.png" id="2_y5tm6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgcf5"]
+size = Vector2(115, 117)
+
+[sub_resource type="Animation" id="Animation_0c0be"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_y5tm6")]
+}
+
+[sub_resource type="Animation" id="Animation_fmab4"]
+resource_name = "ouchy"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("1_t4y2o"), ExtResource("2_y5tm6")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hkrgi"]
+_data = {
+&"RESET": SubResource("Animation_0c0be"),
+&"ouchy": SubResource("Animation_fmab4")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=862898419]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_y5tm6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=911266055]
+position = Vector2(-3.5, 10.5)
+shape = SubResource("RectangleShape2D_bgcf5")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=648510502]
+clip_children = 2
+texture_filter = 1
+position = Vector2(3.5, -10.5)
+texture = ExtResource("2_y5tm6")
+
+[node name="ColorRect" type="ColorRect" parent="CollisionShape2D/Sprite2D" unique_id=283766839]
+offset_left = -125.0
+offset_top = -121.0
+offset_right = 105.0
+offset_bottom = 85.0
+color = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1108552638]
+root_node = NodePath("../CollisionShape2D/Sprite2D")
+libraries/ = SubResource("AnimationLibrary_hkrgi")
+
+[node name="CurrentStateLabel" type="RichTextLabel" parent="." unique_id=1755975456]
+offset_left = -81.0
+offset_top = -111.0
+offset_right = 97.0
+offset_bottom = -71.0
+text = "Current Enemy State"
+metadata/_edit_use_anchors_ = true

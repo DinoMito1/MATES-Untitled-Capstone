@@ -6,6 +6,7 @@ const JUMP_VELOCITY : float = -1050.0
 var time_since_floor_touch : float = 0.0 #used for coyote time (lets you jump for a moment after falling off an edge)
 var can_jump : bool = false
 var maxFallSpeed = 2000 # you should still be able to go faster than 2000 units down if something pushes you like wind or an explosion
+var attack1cooldown : float = 0
 
 enum states {
 	idle,
@@ -21,9 +22,19 @@ var playerState : states
 
 @export var XexternalForce : float = 0 #externalForce is for wind and stuff pushing the player
 @export var YexternalForce : float = 0
+@export var baseDamage : int = 10
+
+@onready var baseSprite = preload("res://Sprites and Assets/2D/Characters/Player/SketchTurnaround.png")
 
 func _ready() -> void:
 	playerState = states.idle
+	$CollisionShape2D/SketchHead.texture = baseSprite
+	$CollisionShape2D/SketchHead.frame=7
+	$CollisionShape2D/SketchBody.texture = baseSprite
+	$CollisionShape2D/SketchBody.frame=3
+	$Attack1Area.hide()
+	$Attack1Area.monitorable = false
+	$Attack1Area.monitoring = false
 	
 	if $"../../camLimits/leftCamLimit":
 		$"../Camera2D".limit_left = $"../../camLimits/leftCamLimit".position.x
@@ -38,12 +49,14 @@ func _physics_process(delta: float) -> void:
 	else: # if camera is locked
 		$"../Camera2D".global_position = Global.lockedCameraPos + (get_local_mouse_position() * Global.cameraMouseInfluence)
 		#need to make the camera still be able to move down slightly when at limit
-	
+	#print(get_last_slide_collision() )
 	if Global.playerDirection != $CollisionShape2D.scale.x:
 		$CollisionShape2D.scale.x = Global.playerDirection
-		if is_on_floor():
-			$AnimationPlayer.stop()
-			$AnimationPlayer.play("Sketch_turnaround")
+		if (playerState == states.idle or playerState == states.walking or playerState == states.falling) and ($PlayerAnimationPlayer.is_playing() == false or $PlayerAnimationPlayer.current_animation == "Sketch_turnaround") :
+			$PlayerAnimationPlayer.stop(true)
+			#print('turn')
+			$PlayerAnimationPlayer.play("Sketch_turnaround")
+		pass
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		time_since_floor_touch += delta
@@ -66,6 +79,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED/(1*Global.groundSlipperyness))
 	
+	if Input.is_action_just_pressed("attack") and attack1cooldown <= 0:
+		#print('attack')
+		#playerState = states.basicAttack
+		$Attack1Area.look_at(get_global_mouse_position())
+		$AttackAnimationPlayer.play("Attack1")
+		attack1cooldown = 0.3
+		#set playerstate back to idle after animation is over
+		
+		
+		
+	
 	#bunch of stuff for wind boxes
 	if XexternalForce != 0:
 		velocity.x += XexternalForce # used for stuff like wind
@@ -74,7 +98,15 @@ func _physics_process(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, YexternalForce, YexternalForce/-5)
 	if YexternalForce > 0:
 		velocity.y += YexternalForce
-		
-	print(velocity.y)
+	
+		#decrease all cooldown stuff
+	attack1cooldown -= delta
+	
 	move_and_slide()
 	
+
+func _on_attack_1_area_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D and body.get("isEnemy")==true:
+		body.incomingDamage = baseDamage
+		#print(body.health)
+		

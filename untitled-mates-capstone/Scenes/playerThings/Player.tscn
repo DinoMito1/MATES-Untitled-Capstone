@@ -2,11 +2,56 @@
 
 [ext_resource type="Script" uid="uid://cprlkkkmy743t" path="res://Scenes/playerThings/Player.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://crdv2l4rr05su" path="res://Sprites and Assets/2D/Characters/Player/SketchHand.png" id="2_yh2gs"]
-[ext_resource type="Texture2D" uid="uid://chka17jmvbyb7" path="res://Sprites and Assets/2D/Characters/Player/SketchTurnaround.png" id="3_i6bhw"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2f8pd"]
 radius = 4.5714283
 height = 23.999998
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m6xnn"]
+load_path = "res://.godot/imported/SketchTurnaround.png-2b09eda5a0e13ac2b4217edab4946356.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wbqtp"]
+radius = 18.573626
+
+[sub_resource type="Animation" id="Animation_m6xnn"]
+resource_name = "Attack1"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack1Area:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Attack1Area:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Attack1Area:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_i6bhw"]
 length = 0.001
@@ -20,7 +65,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_i6bhw")]
+"values": [SubResource("CompressedTexture2D_m6xnn")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -56,7 +101,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_i6bhw")]
+"values": [SubResource("CompressedTexture2D_m6xnn")]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -92,7 +137,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [3]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -104,7 +149,43 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [4]
+"values": [7]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = false
+tracks/8/path = NodePath("Attack1Area:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = false
+tracks/9/path = NodePath("Attack1Area:monitoring")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = false
+tracks/10/path = NodePath("Attack1Area:monitorable")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_yh2gs"]
@@ -121,7 +202,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_i6bhw")]
+"values": [SubResource("CompressedTexture2D_m6xnn")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -157,7 +238,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_i6bhw")]
+"values": [SubResource("CompressedTexture2D_m6xnn")]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -210,15 +291,17 @@ tracks/7/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_a2hj1"]
 _data = {
+&"Attack1": SubResource("Animation_m6xnn"),
 &"RESET": SubResource("Animation_i6bhw"),
 &"Sketch_turnaround": SubResource("Animation_yh2gs")
 }
 
-[node name="Node2D" type="Node2D" unique_id=1724111863]
+[node name="Player" type="Node2D" unique_id=1724111863]
+z_index = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=594640316]
 position = Vector2(0, -21)
-zoom = Vector2(0.78, 0.78)
+zoom = Vector2(0.7, 0.7)
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
@@ -245,20 +328,51 @@ texture = ExtResource("2_yh2gs")
 
 [node name="SketchBody" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=1568370086]
 z_index = -1
-position = Vector2(-3.142857, 4.285714)
+position = Vector2(3.1437345, 4.3004847)
 scale = Vector2(0.08817307, 0.08817307)
-texture = ExtResource("3_i6bhw")
+texture = SubResource("CompressedTexture2D_m6xnn")
 hframes = 4
 vframes = 2
+frame = 3
 
 [node name="SketchHead" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=48471120]
 z_index = -1
-position = Vector2(-2.8571427, -17.428572)
+position = Vector2(3.4294488, -17.413801)
 scale = Vector2(0.08487913, 0.08487913)
-texture = ExtResource("3_i6bhw")
+texture = SubResource("CompressedTexture2D_m6xnn")
 hframes = 4
 vframes = 2
-frame = 4
+frame = 7
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D" unique_id=2047272377]
+[node name="Attack1Area" type="Area2D" parent="CharacterBody2D" unique_id=1103590390]
+position = Vector2(0, -4.8571424)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Attack1Area" unique_id=2029749356]
+position = Vector2(32.285713, -1.1428577)
+scale = Vector2(1.660013, 1.660013)
+shape = SubResource("CircleShape2D_wbqtp")
+
+[node name="AttackImage" type="ColorRect" parent="CharacterBody2D/Attack1Area/CollisionShape2D" unique_id=1851919523]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.49019608)
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D" unique_id=2047272377]
 libraries/ = SubResource("AnimationLibrary_a2hj1")
+
+[node name="AttackAnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D" unique_id=753384152]
+libraries/ = SubResource("AnimationLibrary_a2hj1")
+
+[connection signal="body_entered" from="CharacterBody2D/Attack1Area" to="CharacterBody2D" method="_on_attack_1_area_body_entered"]

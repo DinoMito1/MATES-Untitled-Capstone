@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bl8bof6oknd4u" path="res://Scenes/toolsAndTriggers/camera_lock_zone.tscn" id="4_tkcya"]
 [ext_resource type="PackedScene" uid="uid://b1sadmfjvwbgq" path="res://Scenes/toolsAndTriggers/camera_zoom_zone.tscn" id="5_kus0s"]
 [ext_resource type="PackedScene" uid="uid://c0yhn7es0cn75" path="res://Scenes/toolsAndTriggers/wind_zone.tscn" id="6_gpfw8"]
+[ext_resource type="PackedScene" uid="uid://dejusip063jgf" path="res://Scenes/enemies/BASICtestEnemy.tscn" id="7_tkcya"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
 size = Vector2(128.07265, 122.68336)
@@ -14,8 +15,9 @@ size = Vector2(128.07265, 122.68336)
 script = ExtResource("1_y5bsq")
 
 [node name="TestWalls" type="StaticBody2D" parent="." unique_id=1823353677]
-position = Vector2(1745.0001, 752)
-scale = Vector2(66.795235, -1.8585724)
+position = Vector2(-392, 752)
+scale = Vector2(101.11524, -1.8585724)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls" unique_id=307267897]
 texture = ExtResource("2_kus0s")
@@ -28,6 +30,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls2" type="StaticBody2D" parent="." unique_id=1865455390]
 position = Vector2(1971, -571.00006)
 scale = Vector2(41.898098, 1.4406524)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls2" unique_id=1759097006]
 texture = ExtResource("2_kus0s")
@@ -38,8 +41,9 @@ scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_2f8pd")
 
 [node name="TestWalls3" type="StaticBody2D" parent="." unique_id=1462409173]
-position = Vector2(-2389, -478.99994)
-scale = Vector2(1.5517781, 26.332289)
+position = Vector2(-2416, -916)
+scale = Vector2(1.5517781, 18.77229)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls3" unique_id=100321856]
 texture = ExtResource("2_kus0s")
@@ -48,10 +52,23 @@ texture = ExtResource("2_kus0s")
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_2f8pd")
 
+[node name="TestWalls20" type="StaticBody2D" parent="." unique_id=1028100771]
+position = Vector2(-6843, -472)
+scale = Vector2(1.5517781, 18.77229)
+collision_layer = 3
+
+[node name="Sprite" type="Sprite2D" parent="TestWalls20" unique_id=543835974]
+texture = ExtResource("2_kus0s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestWalls20" unique_id=320369395]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_2f8pd")
+
 [node name="TestWalls4" type="StaticBody2D" parent="." unique_id=414777832]
 position = Vector2(5778, 279)
 rotation = -0.6302552
 scale = Vector2(1.3209903, 9.00489)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls4" unique_id=584361161]
 texture = ExtResource("2_kus0s")
@@ -61,9 +78,10 @@ position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_2f8pd")
 
 [node name="TestWalls5" type="StaticBody2D" parent="." unique_id=2025161635]
-position = Vector2(4332, 846.00006)
+position = Vector2(4338, 848.00006)
 rotation = -1.3190371
 scale = Vector2(5.053899, 8.831661)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls5" unique_id=869331649]
 texture = ExtResource("2_kus0s")
@@ -76,6 +94,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 position = Vector2(3479, 850.00006)
 rotation = -1.8348142
 scale = Vector2(5.053899, 8.831661)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls6" unique_id=839724059]
 texture = ExtResource("2_kus0s")
@@ -87,6 +106,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls7" type="StaticBody2D" parent="." unique_id=249676043]
 position = Vector2(1136, 801)
 scale = Vector2(5.1865196, 4.6251416)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls7" unique_id=921437424]
 texture = ExtResource("2_kus0s")
@@ -98,6 +118,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls8" type="StaticBody2D" parent="." unique_id=80443520]
 position = Vector2(5498, -1124.9999)
 scale = Vector2(2.166695, 16.307714)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls8" unique_id=1019303020]
 texture = ExtResource("2_kus0s")
@@ -109,6 +130,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls9" type="StaticBody2D" parent="." unique_id=222284349]
 position = Vector2(1546.0001, -2035)
 scale = Vector2(61.14188, 1.7025765)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls9" unique_id=1520477210]
 texture = ExtResource("2_kus0s")
@@ -120,6 +142,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls10" type="StaticBody2D" parent="." unique_id=318923063]
 position = Vector2(-1881, 427)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls10" unique_id=69750324]
 texture = ExtResource("2_kus0s")
@@ -131,6 +154,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls12" type="StaticBody2D" parent="." unique_id=237044085]
 position = Vector2(-1030, 410)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls12" unique_id=1803130531]
 texture = ExtResource("2_kus0s")
@@ -142,6 +166,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls11" type="StaticBody2D" parent="." unique_id=237787809]
 position = Vector2(-1450.0001, 175)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls11" unique_id=1790018260]
 texture = ExtResource("2_kus0s")
@@ -153,6 +178,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls13" type="StaticBody2D" parent="." unique_id=947366376]
 position = Vector2(-1881, -47)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls13" unique_id=144740441]
 texture = ExtResource("2_kus0s")
@@ -164,6 +190,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls14" type="StaticBody2D" parent="." unique_id=1416725069]
 position = Vector2(-1030, -64)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls14" unique_id=15793249]
 texture = ExtResource("2_kus0s")
@@ -175,6 +202,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls15" type="StaticBody2D" parent="." unique_id=1576507373]
 position = Vector2(-1450.0001, -299)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls15" unique_id=1450914431]
 texture = ExtResource("2_kus0s")
@@ -186,6 +214,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls16" type="StaticBody2D" parent="." unique_id=1427884780]
 position = Vector2(-1881, -524)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls16" unique_id=691296683]
 texture = ExtResource("2_kus0s")
@@ -197,6 +226,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls17" type="StaticBody2D" parent="." unique_id=1963219684]
 position = Vector2(-1030, -541)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls17" unique_id=1389331230]
 texture = ExtResource("2_kus0s")
@@ -208,6 +238,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls18" type="StaticBody2D" parent="." unique_id=1365570595]
 position = Vector2(-1450.0001, -776)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls18" unique_id=1977183872]
 texture = ExtResource("2_kus0s")
@@ -219,6 +250,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls19" type="StaticBody2D" parent="." unique_id=205192266]
 position = Vector2(-1881, -1007)
 scale = Vector2(-1.6690204, 0.44543782)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls19" unique_id=1427447723]
 texture = ExtResource("2_kus0s")
@@ -230,6 +262,7 @@ shape = SubResource("RectangleShape2D_2f8pd")
 [node name="TestWalls28" type="StaticBody2D" parent="." unique_id=1324912835]
 position = Vector2(-1289, -1695)
 scale = Vector2(-15.997417, 3.9792564)
+collision_layer = 3
 
 [node name="Sprite" type="Sprite2D" parent="TestWalls28" unique_id=620917941]
 texture = ExtResource("2_kus0s")
@@ -240,7 +273,7 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_2f8pd")
 
 [node name="Player" parent="." unique_id=1724111863 instance=ExtResource("3_gpfw8")]
-position = Vector2(4689, 487)
+position = Vector2(-3367, 495)
 
 [node name="CameraLockZone" parent="." unique_id=906295064 instance=ExtResource("4_tkcya")]
 position = Vector2(1137, 286.00003)
@@ -279,7 +312,7 @@ yWindSpeed = 50.0
 [node name="camLimits" type="Node2D" parent="." unique_id=1331222445]
 
 [node name="leftCamLimit" type="Node2D" parent="camLimits" unique_id=33099905]
-position = Vector2(-2497, 246)
+position = Vector2(-6797, 196)
 
 [node name="rightCamLimit" type="Node2D" parent="camLimits" unique_id=707713312]
 position = Vector2(5991, 613)
@@ -289,3 +322,7 @@ position = Vector2(2038, -2124)
 
 [node name="downCamLimit" type="Node2D" parent="camLimits" unique_id=1794297412]
 position = Vector2(2635, 833)
+
+[node name="TestEnemy" parent="." unique_id=1490179606 instance=ExtResource("7_tkcya")]
+position = Vector2(-4331, 428)
+maxHealth = 500
