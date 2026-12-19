@@ -7,7 +7,7 @@ extends Node2D
 @onready var playerDirection : int = 1 # the direction the player is facing. used for camera stuff. left is -1 right is 1. 0 will make camera focus directly on player
 
 #ability unlocks
-@onready var dashUnlocked : bool = true #should be false on game start but its true just for debug purposes
+@onready var maxAirDashes : int = 2
 
 #player variables
 @onready var playerHealth : int = 5
@@ -19,7 +19,7 @@ extends Node2D
 #Camera Stuff
 @onready var camLocked : bool = false
 @onready var lockedCameraPos : Vector2 = Vector2(0,0)
-@onready var cameraMouseInfluence : float = 0.55
+@onready var cameraMouseInfluence : float = 0.1
 
 #misc nonsense
 @onready var gamePaused : bool = false

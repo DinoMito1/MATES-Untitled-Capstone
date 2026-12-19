@@ -1,8 +1,10 @@
 extends CharacterBody2D
 
 @export var maxHealth : int = 100
+@export var moveSpeed : int = 200
 @export var detectionRange : int = 750
 @export var loseSightRange : int = 1150
+@export var attack1Range : int = 250
 @export var knockbackMultiplier : float = 1 # affects damage knockback
 @export var isEnemy : bool = true
 @export var incomingDamage : int = 0
@@ -12,7 +14,7 @@ const JUMP_VELOCITY = -400.0
 
 var health : int = 100
 var IFrameTime : float = 0
-var frictionMult : float = .85
+var frictionMult : float = .8
 
 enum states {
 	idle,
@@ -45,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	
 	if incomingDamage != 0 and isEnemy == true and IFrameTime <= 0:
 		takeDamage()
-		#print($"../Player/CharacterBody2D/Attack1Area".rotation)
+		# ($"../Player/CharacterBody2D/Attack1Area".rotation)
 		
 	
 
@@ -58,25 +60,43 @@ func _physics_process(delta: float) -> void:
 		#look for player
 		if get_node("../Player") and global_position.distance_to($"../Player".get_child(1).global_position) < detectionRange:
 			enemyState = states.noticitedPlayer
-			
 		velocity.x *= frictionMult # friction
+		
+		if not is_on_floor():
+			enemyState = states.falling
 		#maybe make wander a bit?
 		
-	if enemyState == states.noticitedPlayer:
+	elif enemyState == states.noticitedPlayer:
 		velocity.x *= frictionMult
 		if get_node("../Player") and global_position.distance_to($"../Player".get_child(1).global_position) > loseSightRange:
 			enemyState = states.idle
+		startaggro()
+			
 		
-	if enemyState == states.walking:
+	elif enemyState == states.walking:
+		if get_node("../Player") and global_position.distance_to($"../Player".get_child(1).global_position) > loseSightRange:
+			enemyState = states.idle
+		if is_on_floor():
+			if cos(get_angle_to($"../Player".get_child(1).global_position)) > 0 and global_position.distance_to($"../Player".get_child(1).global_position) > 125: # if player is to the right of enemy
+				velocity.x = move_toward(velocity.x, moveSpeed, moveSpeed)
+			elif cos(get_angle_to($"../Player".get_child(1).global_position)) < 0 and global_position.distance_to($"../Player".get_child(1).global_position) > 125: # if player is to the right of enemy
+				velocity.x = move_toward(velocity.x, -moveSpeed, moveSpeed)
+			else: 
+				velocity.x = move_toward(velocity.x, 0, moveSpeed)
+			
+			if global_position.distance_to($"../Player".get_child(1).global_position) < attack1Range:
+				pass
+		
+	elif enemyState == states.falling:
+		velocity.x *= frictionMult * 1.2
+		
 		if get_node("../Player") and global_position.distance_to($"../Player".get_child(1).global_position) > loseSightRange:
 			enemyState = states.idle
 		
-	if enemyState == states.falling:
-		velocity.x *= frictionMult
-		if get_node("../Player") and global_position.distance_to($"../Player".get_child(1).global_position) > loseSightRange:
+		if is_on_floor():
 			enemyState = states.idle
 		
-	if enemyState == states.hurt:
+	elif enemyState == states.hurt:
 		if IFrameTime <= 0:
 			enemyState = states.idle
 		
@@ -85,9 +105,12 @@ func _physics_process(delta: float) -> void:
 			#do any other pre death stuff
 			queue_free() # deletes the enemy
 			
-		velocity.x *= frictionMult
+		if is_on_floor():
+			velocity.x *= frictionMult
+		else:
+			velocity.x *= frictionMult * 1.2
 		
-	if enemyState == states.attacking:
+	elif enemyState == states.attacking:
 		pass
 	
 	IFrameTime -= delta
@@ -110,10 +133,10 @@ func _physics_process(delta: float) -> void:
 	
 func takeDamage():
 	#weapon knockback
-	if get_node("../Player/CharacterBody2D/Attack1Area"):								#400will be replaced with attack knockback strength
-			velocity.x = cos(get_node("../Player/CharacterBody2D/Attack1Area").rotation) * 500 * 1.6 * knockbackMultiplier
-			velocity.y = sin(get_node("../Player/CharacterBody2D/Attack1Area").rotation) * 500 * knockbackMultiplier
-	
+	if get_node("../Player/CharacterBody2D/Attack1Area"):							#550 will be replaced with attack knockback strength
+		velocity.x = cos(get_node("../Player/CharacterBody2D/Attack1Area").rotation) * 550 * 1.55 * knockbackMultiplier
+		velocity.y = sin(get_node("../Player/CharacterBody2D/Attack1Area").rotation) * 550 * knockbackMultiplier
+
 	#dealing damage
 	enemyState = states.hurt
 	health -= incomingDamage
@@ -125,4 +148,8 @@ func takeDamage():
 	get_tree().create_tween().tween_property($CollisionShape2D/Sprite2D/ColorRect, "color", Color(1.0, 1.0, 1.0, 1.0), 0.05)
 	await get_tree().create_timer(.07).timeout
 	get_tree().create_tween().tween_property($CollisionShape2D/Sprite2D/ColorRect, "color", Color(1.0, 1.0, 1.0, 0.0), 0.2)
-	
+
+func startaggro():
+	# maybe do some sort of animation?
+	await get_tree().create_timer(.3).timeout
+	enemyState = states.walking

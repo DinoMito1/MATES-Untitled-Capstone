@@ -7,6 +7,7 @@ size = Vector2(200, 200)
 
 [node name="CameraLockZone" type="Node2D" unique_id=906295064]
 script = ExtResource("1_feh4m")
+mouseInfluence = 0.015
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1587169658]
 

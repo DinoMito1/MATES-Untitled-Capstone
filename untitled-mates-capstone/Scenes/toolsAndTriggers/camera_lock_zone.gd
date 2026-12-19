@@ -1,6 +1,6 @@
 extends Node2D
 @export var cameraLockPos : Vector2 = Vector2(0,0)
-@export var mouseInfluence : float = 0.05
+@export var mouseInfluence : float = 0.01
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

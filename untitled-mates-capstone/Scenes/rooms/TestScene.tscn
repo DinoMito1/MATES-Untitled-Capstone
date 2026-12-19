@@ -273,7 +273,7 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_2f8pd")
 
 [node name="Player" parent="." unique_id=1724111863 instance=ExtResource("3_gpfw8")]
-position = Vector2(-3367, 495)
+position = Vector2(-3782, 515)
 
 [node name="CameraLockZone" parent="." unique_id=906295064 instance=ExtResource("4_tkcya")]
 position = Vector2(1137, 286.00003)
@@ -324,5 +324,5 @@ position = Vector2(2038, -2124)
 position = Vector2(2635, 833)
 
 [node name="TestEnemy" parent="." unique_id=1490179606 instance=ExtResource("7_tkcya")]
-position = Vector2(-4331, 428)
+position = Vector2(-4366, 431)
 maxHealth = 500
